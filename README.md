@@ -28,7 +28,7 @@ Aplikasi dibangun menggunakan **Python 3** (100% *standard library*, tanpa insta
 ## Struktur Proyek
 
 ```text
-pbl2-jarkom-file-transfer/
+TUGAS_BESAR_JARKOM_KELOMPOK_05/
 ├── README.md                  # Dokumentasi utama repositori
 ├── src/
 │   ├── protocol.py            # Header aplikasi 8 B, deteksi interface LAN/Wi-Fi, SHA-256, & CSV
@@ -108,3 +108,22 @@ python src/cli.py rtt --proto udp --host <IP_SERVER>
 | 3-Way Handshake & 4-Way Termination | `tcp.port == 5001 && (tcp.flags.syn == 1 \|\| tcp.flags.fin == 1)` |
 | Deteksi Retransmission & Duplicate ACK | `tcp.port == 5001 && (tcp.analysis.retransmission \|\| tcp.analysis.duplicate_ack)` |
 | Seluruh trafik UDP aplikasi | `udp.port == 5002` |
+
+---
+
+## Ringkasan Hasil Pengujian (`test_10MB.bin`)
+
+Pengujian dilakukan pada topologi **2 Laptop via Mobile Hotspot Wi-Fi (`10.60.176.173` → `10.60.176.200`)** menggunakan berkas uji identik **`test_10MB.bin`** (`10.485.760 B`, `10.240 chunk @ 1024 B`):
+
+| Skenario Pengujian | Durasi | Throughput Efektif | Handshake | Packet Loss | Integritas (SHA-256) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **TCP (`SOCK_STREAM`, Port 5001)** | `10,8228 s` | `7,7508 Mbps` (`946,15 KB/s`) | `81,62 ms` | `0 / 10.240 (0,00%)` | **UTUH (VALID)** |
+| **UDP Stabil (`SOCK_DGRAM`, Port 5002)** | `8,5346 s` | `9,8290 Mbps` (`1.199,83 KB/s`) | `0 ms` | `0 / 10.240 (0,00%)` | **UTUH (VALID)** |
+| **UDP Terjadi Loss (`SOCK_DGRAM`, Port 5002)** | `12,4265 s` | `6,7315 Mbps` (`821,71 KB/s`) | `0 ms` | `29 / 10.240 (0,28%)` | **RUSAK (CORRUPT)** |
+
+### Visualisasi Grafik
+
+![Perbandingan Overhead Header TCP vs UDP](docs/grafik_overhead_header.png)
+
+![Perbandingan Kinerja Aktual File Transfer TCP vs UDP](docs/grafik_performa_eksperimen.png)
+
