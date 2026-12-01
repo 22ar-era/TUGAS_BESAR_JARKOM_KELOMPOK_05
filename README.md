@@ -6,7 +6,7 @@ Proyek ini merupakan implementasi dan evaluasi kinerja layanan **File Transfer (
 
 Aplikasi dibangun menggunakan **Python 3** (100% *standard library*, tanpa instalasi pustaka eksternal) dengan antarmuka grafis **Tkinter**, pemisahan modul inti socket (`tcp_core.py` & `udp_core.py`), fitur pemilihan antarmuka jaringan (**LAN Ethernet** / **Wi-Fi**), verifikasi integritas berkas otomatis berbasis **SHA-256**, pencatatan metrik ke CSV, serta pengujian paket secara *apple-to-apple* menggunakan **Wireshark**.
 
-- **Mata Kuliah:** Jaringan Komputer (Project Based Learning 2)
+- **Mata Kuliah:** Jaringan Komputer (Proyek Akhir : Project Based Learning 2)
 - **Dosen Pengampu:** Reza Andria Siregar, S.T., M.Kom.
 - **Institusi:** Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya (2026)
 
