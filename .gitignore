@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+test_files/
+received_files/
+*.pcapng
+.venv/
+venv/
